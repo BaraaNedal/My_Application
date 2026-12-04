@@ -6,9 +6,16 @@ import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
-@Database(entities = {Students.class}, version = 1)
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+@Database(entities = {Product.class}, version = 1, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
-    public abstract StudentDao studentDao();
+
+    public static final ExecutorService databaseExecutor =
+            Executors.newSingleThreadExecutor();
+
+    public abstract ProductDao productDao();
 
     private static volatile AppDatabase INSTANCE;
 
@@ -17,7 +24,7 @@ public abstract class AppDatabase extends RoomDatabase {
             synchronized (AppDatabase.class) {
                 if (INSTANCE == null) {
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
-                            AppDatabase.class, "student_database")
+                                    AppDatabase.class, "product_database")
                             .build();
                 }
             }

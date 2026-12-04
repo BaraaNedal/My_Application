@@ -13,8 +13,10 @@ public class Students {
 
     public Students(String name, double gpa) {
         this.name = name;
-        Gpa = gpa;
+        this.Gpa = gpa;
     }
+
+
 
     public int getId() {
         return id;
@@ -37,6 +39,6 @@ public class Students {
     }
 
     public void setGpa(double gpa) {
-        Gpa = gpa;
+        this.Gpa = gpa;
     }
 }
